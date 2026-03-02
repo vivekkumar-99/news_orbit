@@ -2,7 +2,7 @@
   --logo-font: Bricolage Grotesque;
   --main-font: Open Sans;
   --first-color: #740a03;
-  --second-color: #0c2c55;
+  --second-color: #001633;
 }
 
 body {
@@ -12,7 +12,7 @@ body {
   font-family: var(--main-font);
 }
 
-                               /* todo here is start navbar section  */
+                      /* todo here is start navbar section  */
 
 .navBar {
   display: flex;
@@ -92,16 +92,14 @@ body {
     background-color: var(--first-color);
 }
 
-
 .mainSection {
   width: 100%;
   height: auto;
   padding: 10px 100px;
   display: flex;
-  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  row-gap: 20px;
+  gap: 20px;
 }
 
 .loading {
@@ -121,4 +119,68 @@ body {
     transform: rotate(360deg);
   }
 }
+
+/* here is end of main section  */
+
+/* here is start of footer section  */
+
+.footerContainer {
+  width: 100%;
+  height: 380px;
+  background-color: var(--second-color);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 50px;
+  padding-inline: 100px;
+}
+
+.copyright {
+  width: 100%;
+   height: 100px;
+   padding-inline: 100px;
+  background-color: var(--second-color);
+  color: #fff;
+  font-size: 15px;
+}
+
+.footerItem {
+  flex-basis: 25%;
+  height: 300px;
+  color: #fff;
+  justify-content: center;
+  padding: 20px;
+}
+
+.footerItem h1 {
+  font-size: 22px;
+}
+
+.footerItem p {
+  font-size: 14px;
+  text-align: justify;
+  color: rgb(198, 198, 198);
+}
+
+.footerItem ul {
+  list-style: none;
+  padding-left: 0px;
+  font-size: 15px;
+  color: rgb(198, 198, 198);
+}
+
+.footerItem ul li {
+  padding-block: 4px;
+}
+
+.footerItem i {
+  font-size: 30px;
+  color: #fff;
+}
+.footerItem span {
+  font-size: 18px;
+  color: #fff;
+}
+
+
 
