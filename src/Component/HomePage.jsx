@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useRef, useState } from "react";
 
 const HomePage = () => {
   const [category, setCategory] = useState("general");
@@ -6,6 +6,35 @@ const HomePage = () => {
   const api = `https://newsapi.org/v2/top-headlines?country=us&category=${category}&apiKey=${apiKey}`;
   const [apiData, setApiData] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [showMenu, setShowMenu] = useState(true);
+  const [display, setDisplay] = useState('')
+  const [darkMode, setDarkMode] = useState(true);
+  const [bgColor, setBgColor] = useState('')
+  const [fontColor, setFontColor] = useState('')
+
+  const handleMenu =() =>{
+    if(showMenu) {
+      setDisplay('block')
+      setShowMenu(false)
+    }else {
+      setDisplay('none')
+      setShowMenu(true)
+    }
+  }
+
+  const handleDarkMode = () => {
+    if(darkMode) {
+      document.body.classList.add('darkMode')
+      setDarkMode(false)
+      setBgColor("black")
+      setFontColor('white')
+    }else {
+      document.body.classList.remove('darkMode')
+      setDarkMode(true)
+      setBgColor("white")
+      setFontColor('black')
+    }
+  }
 
   const getApiData = async () => {
     setLoading(false);
@@ -14,7 +43,7 @@ const HomePage = () => {
       const data = await response.json();
       setApiData(data.articles);
     } catch (error) {
-      console.log("Fething error:" + error);
+      console.log("Somethings error:" + error);
     } finally {
       setLoading(true);
     }
@@ -32,6 +61,9 @@ const HomePage = () => {
         <div className="logoBox">
           <h1> News Orbit</h1>
         </div>
+         <div className="darkModeBox">
+          { darkMode ? <i onClick={handleDarkMode} className="fa-solid fa-moon"></i> :<i onClick={handleDarkMode} class="fa-solid fa-sun"></i>}
+        </div>
         <div className="linksBox">
           <ul>
             <li onClick={() => setCategory("technology")}>Technology</li>
@@ -39,26 +71,33 @@ const HomePage = () => {
             <li onClick={() => setCategory("health")}>Helth</li>
             <li onClick={() => setCategory("sports")}>Sport</li>
             <li onClick={() => setCategory("entertainment")}>Entertainment</li>
-            <li><i className="fa-solid fa-bars"></i></li>
+           
           </ul>
-          
+          <div> { showMenu ? <i onClick={handleMenu} className="fa-solid fa-bars menuBar"></i> : <i onClick={handleMenu} class="fa-solid fa-xmark"></i> }</div>
         </div>
+       
       </div>
 
       {/*  here is end navbar section  */}
-     
-      {/* here is start hamberger section  */}
-
-
 
       {/* here is start hamberger section  */}
 
+      <div className="menuContainer" style={{display : display}}>
+        <ul>
+          <li onClick={() => setCategory("technology")}>Technology</li>
+          <li onClick={() => setCategory("business")}>Business</li>
+          <li onClick={() => setCategory("health")}>Helth</li>
+          <li onClick={() => setCategory("sports")}>Sport</li>
+          <li onClick={() => setCategory("entertainment")}>Entertainment</li>
+        </ul>
+      </div>
 
+      {/* here is start hamberger section  */}
 
       {/*  here is start hero section  */}
 
       <div className="hero-section">
-        <h1>
+        <h1 style={{color: fontColor}}>
           Latest <span>News</span>
         </h1>
       </div>
@@ -70,10 +109,10 @@ const HomePage = () => {
       {loading ? (
         <div className="mainSection">
           {apiData.map((data) => (
-            <div
+            <div 
               className="card"
               key={data.url}
-              style={{ width: "17rem", boxShadow: "0px 0px 2px #212121" }}
+              style={{ width: "17rem", boxShadow: "0px 0px 4px #2a2a2a", backgroundColor : bgColor, border : '1px solid #fff', color : fontColor }}
             >
               <img
                 src={data?.urlToImage || "../../public/news_text.jpg"}
@@ -97,7 +136,7 @@ const HomePage = () => {
                   className="card-text"
                   style={{ height: "100px", overflow: "hidden" }}
                 >
-                  {data?.description }
+                  {data?.description}
                 </p>
                 <a href={data?.url} className="btn btn-primary">
                   Read More
@@ -172,25 +211,25 @@ const HomePage = () => {
           <h1>Social Media Links</h1>
           <ul>
             <li>
-              <a href="#">
+              <a href="https://www.instagram.com/mr_vicky_7396?igsh=eWh1czk0MGxkbzhx" target="_blank">
                 <i className="fa-brands fa-square-instagram"></i>
               </a>
               <span>Instgram</span>
             </li>
             <li>
-              <a href="#">
+              <a href="https://www.facebook.com/share/181hw3xTyA/" target="_blank">
                 <i className="fa-brands fa-square-facebook"></i>
               </a>
               <span>Facebook</span>
             </li>
             <li>
-              <a href="#">
+              <a href="https://www.linkedin.com/in/vivek-kumar-683500316?utm" target="_blank">
                 <i className="fa-brands fa-square-linkedin"></i>
               </a>
               <span>Linkedin</span>
             </li>
             <li>
-              <a href="#">
+              <a href="https://github.com/vivekkumar-99" target="_blank">
                 <i className="fa-brands fa-square-github"></i>
               </a>
               <span>Github</span>
